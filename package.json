@@ -1,0 +1,45 @@
+{
+  "name": "@mwsmws22/yomitan-dict-common",
+  "version": "0.1.0",
+  "description": "Shared toolkit for mwsmws22 Yomitan dictionary builders: vendored yomichan-dict-builder, theme tokens, CSS/leak contracts, corpus and verify helpers.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./templates/*": "./templates/*"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node --test --import tsx --test-reporter=dot"
+  },
+  "dependencies": {
+    "@zip.js/zip.js": "^2.27.0",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0"
+  }
+}
